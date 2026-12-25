@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="description" content="RECALL AI is a smart knowledge recovery and revision assistant that helps students save, recall, and revise what they learn.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="RECALL AI">
+<title>RECALL AI | Knowledge Reimagined</title>
+<link rel="stylesheet" href="style.css">
+</head><body><header class="navbar">
+    <div class="logo">🧠 RECALL<span>AI</span></div>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </nav>
+    <button class="nav-btn" onclick="startLearning()">Explore AI ↗</button>
+</header><section class="hero" id="home"><div class="badge">✦ INTELLIGENT LEARNING ECOSYSTEM</div>
+
+<h1>
+    Your Knowledge.<br>
+    <span>Never Lost.</span>
+</h1>
+ <p class="tagline">
+    Your Knowledge. Your Memory. Your Comeback.
+</p> 
+
+<p class="hero-text">
+    Forgotten something you once learned?
+    Let intelligence bring your knowledge back to life.
+</p>
+
+<div class="hero-buttons">
+    <button class="primary-btn" onclick="startLearning()">Recover Knowledge →</button>
+    <a href="#features" class="secondary-btn">Discover More</a>
+</div>
+
+<div class="floating-card">
+    <div class="brain">🧠</div>
+    <h3>Knowledge Recovery</h3>
+    <p>Your learning journey continues...</p>
+    <div class="progress">
+        <div></div>
+    </div>
+    <small>MEMORY • LEARNING • GROWTH</small>
+</div>
+
+</section><section class="features" id="features"><div class="section-label">WHAT MAKES US DIFFERENT</div>
+<h2>Explore Your <span>Mind's Potential</span></h2>
+<p class="section-text">A smarter way to reconnect with everything you have learned.</p>
+
+<div class="feature-grid">
+
+    <div class="feature-card">
+        <div class="icon">◈</div>
+        <h3>Memory Vault</h3>
+        <p>Store your knowledge and build your personal learning library.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">✧</div>
+        <h3>AI Recovery</h3>
+        <p>Rediscover forgotten concepts with intelligent explanations.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">⌘</div>
+        <h3>Smart Revision</h3>
+        <p>Get revision suggestions based on your learning progress.</p>
+    </div>
+
+    <div class="feature-card">
+        <div class="icon">◎</div>
+        <h3>Recall Challenge</h3>
+        <p>Strengthen your understanding through interactive quizzes.</p>
+    </div>
+
+</div>
+
+</section>
+  <section class="dashboard" id="dashboard">
+
+    <div class="section-label">YOUR LEARNING SPACE</div>
+
+    <h2>Welcome to Your <span>Dashboard</span></h2>
+
+    <p class="dashboard-text">
+        Every small step builds stronger knowledge.
+    </p>
+
+    <div class="dashboard-grid">
+
+        <div class="dash-card">
+            <div class="dash-icon">📚</div>
+            <h3 id="totalTopics">0</h3>
+            <p>Saved Topics</p>
+        </div>
+
+        <div class="dash-card">
+            <div class="dash-icon">🎯</div>
+            <h3 id="totalQuestions">0</h3>
+            <p>Recall Questions</p>
+        </div>
+
+        <div class="dash-card">
+            <div class="dash-icon">🧠</div>
+            <h3 id="totalSubjects">0</h3>
+            <p>Subjects Learned</p>
+        </div>
+
+    </div>
+
+    <div class="activity-box">
+        <h3>✦ Your Learning Activity</h3>
+       <p id="activityMessage">
+    Start saving your knowledge to see your activity.
+</p>  
+    </div>
+      
+</section>
+  
+<section class="revision" id="revision">
+
+    <div class="section-label">NEVER FORGET AGAIN</div>
+
+    <h2>Smart <span>Revision Planner</span></h2>
+
+    <p>Keep your knowledge fresh with timely revision.</p>
+
+    <div class="revision-box">
+
+        <h3>✦ Schedule Your Revision</h3>
+
+        <input type="text" id="revisionTopic"
+        placeholder="Enter topic name">
+
+        <input type="date" id="revisionDate">
+
+        <button class="primary-btn" onclick="addRevision()">
+            + Set Reminder
+        </button>
+
+    </div>
+
+    <div class="revision-list">
+        <h3>📅 Your Revision Schedule</h3>
+        <div id="revisionItems"></div>
+    </div>
+
+</section>
+  <section class="vault" id="vault"><div class="section-label">YOUR PERSONAL KNOWLEDGE SPACE</div>
+
+<h2>Knowledge <span>Memory Vault</span></h2>
+
+<p class="vault-text">
+    Every concept you learn deserves a place to stay.
+</p>
+
+<div class="vault-box">
+
+    <h3>✦ Save Your Knowledge</h3>
+
+    <input type="text" id="subjectInput"
+    placeholder="Enter Subject Name">
+
+    <input type="text" id="vaultTopic"
+    placeholder="Enter Topic Name">
+
+    <textarea id="vaultDescription"
+    placeholder="Write what you learned..."></textarea>
+
+    <button class="primary-btn" onclick="saveKnowledge()">
+        + Save to Memory Vault
+    </button>
+
+</div>
+
+<div class="saved-area">
+    <h3>📚 Your Saved Knowledge</h3>
+    <div id="savedTopics"></div>
+</div>
+
+</section>
+ <section class="recovery" id="recovery">
+    <div class="section-label">START YOUR JOURNEY</div>
+    <h2>What Have You <span>Forgotten?</span></h2>
+    <p>Enter a topic and begin your knowledge recovery journey.</p><div class="recovery-box">
+    <input type="text" id="topicInput"
+    placeholder="Example: JavaScript, DBMS, Python...">
+
+    <button class="primary-btn" onclick="recoverKnowledge()">
+        Recover My Knowledge →
+    </button>
+
+    <div id="result"></div>
+</div>
+
+</section>
+  <section class="quiz" id="quiz">
+
+    <div class="section-label">TEST YOUR MEMORY</div>
+
+    <h2>Recall <span>Challenge</span></h2>
+
+    <p>Challenge your brain. Strengthen your knowledge.</p>
+
+    <div class="quiz-box">
+
+        <h3>✦ Create Your Recall Question</h3>
+
+        <input type="text" id="questionInput"
+        placeholder="Enter your question">
+
+        <textarea id="answerInput"
+        placeholder="Enter the correct answer"></textarea>
+
+        <button class="primary-btn" onclick="addQuestion()">
+            + Add Question
+        </button>
+
+    </div>
+
+    <div class="quiz-area">
+
+        <h3>🧠 Your Memory Test</h3>
+
+        <div id="quizContent"></div>
+
+        <div id="quizProgress"></div>
+
+    </div>
+
+</section>
+  <section class="dashboard" id="dashboard">
+
+    <div class="section-label">YOUR LEARNING ACTIVITY</div>
+
+    <h2>Personal <span>Dashboard</span></h2>
+
+    <div class="progress-box">
+
+        <h3>📊 Your Learning Progress</h3>
+
+        <p>Completed Revisions</p>
+        <h2 id="completedRevisions">0</h2>
+
+        <p>Pending Revisions</p>
+        <h2 id="pendingRevisions">0</h2>
+
+        <p>Overall Progress</p>
+        <h2 id="learningProgress">0%</h2>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+    </div>
+
+</section>
+  <section class="about" id="about">
+    <div class="section-label">THE IDEA BEHIND RECALL AI</div>
+    <h2>Learning shouldn't end<br>when a lesson is over.</h2>
+    <p>
+        RECALL AI is designed to help students reconnect with
+        previously learned concepts through personalized revision,
+        knowledge organization and AI-powered learning assistance.
+    </p>
+</section><footer>
+    <h2>✦ RECALL AI</h2>
+    <p>Reconnect With Knowledge. Rediscover Your Potential.</p>
+    <small>© 2026 RECALL AI | All Rights Reserved</small>
+</footer> <script src="script.js"></script>  </body>
+</html>
